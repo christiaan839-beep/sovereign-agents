@@ -25,7 +25,7 @@ def line(sku: str = "FLR-WHITE-25", quantity: Any = 6, price: Any = 38_500) -> d
 
 def test_the_job_is_registered_with_five_tools_that_read_or_stage(tmp_path: Path) -> None:
     rig = supplier_rig(tmp_path)
-    assert JOBS == {"supplier_reorders": SPEC}
+    assert JOBS["supplier_reorders"] is SPEC
     assert [(spec.name, spec.kind) for spec in rig.job.tools.tools] == [
         ("read_supplier_inbox", "read"),
         ("get_stock_levels", "read"),

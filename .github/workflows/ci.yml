@@ -43,6 +43,8 @@ jobs:
         run: uv sync --locked
       - name: the demo, end to end on the sample, with the fake model
         run: printf 'y\ny\n' | SOVEREIGN_AGENTS_HOME="$RUNNER_TEMP/demo-home" uv run sovereign-agents demo
+      - name: the customer messages demo, on the sample club
+        run: printf 'y\ny\n' | SOVEREIGN_AGENTS_HOME="$RUNNER_TEMP/demo-home" uv run sovereign-agents demo --business sample-padel-club
       - name: actionlint
         run: |
           go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12

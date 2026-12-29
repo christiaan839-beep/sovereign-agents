@@ -32,7 +32,7 @@ from sovereign_agents.kit import (
     new_keys,
 )
 from sovereign_agents.kit.testing import assert_receipt_valid
-from tests.helpers import GOOD_REORDER, SAMPLE, SAMPLES, sample_business
+from tests.helpers import CLUB, GOOD_REORDER, SAMPLE, SAMPLES, sample_business
 
 T0 = datetime(2026, 10, 16, 8, 0, tzinfo=UTC)
 BUDGET = RunBudget(run_cap_micros=500_000, day_cap_micros=3_000_000, overrun_margin_micros=0)
@@ -208,3 +208,15 @@ def test_run_takes_the_fake_model_as_its_engine(tmp_path: Path) -> None:
     code = main([*args, "--engine", "fake-model"], env=env, out=out, err=out, clock=FixedClock(T0))
     assert code == 0, out.getvalue()
     assert "supplier_reorders: success" in out.getvalue()
+
+
+def test_the_demo_runs_the_club_and_sends_only_what_was_approved(tmp_path: Path) -> None:
+    code, shown = demo(tmp_path, ["y", "n"], "--business", CLUB)
+    assert code == 0, shown
+    assert "customer_messages: success" in shown
+    assert "Refused calls: 4, listed in the run receipt" in shown
+    assert "cm-004: Double booked on Saturday" in shown
+    assert "  > Hi! How much is a court, and can I hire rackets there?" in shown
+    assert "3 receipt(s), 0 failed." in shown
+    sent = Outbox(tmp_path / "outbox" / CLUB / "messages.jsonl").records()
+    assert [(m["conversationId"], m["inReplyTo"]) for m in sent] == [("conv-a", "cm-001")]

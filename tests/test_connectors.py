@@ -145,3 +145,11 @@ def test_sample_files_are_read_strictly(
     business = load_sample_business(root, SAMPLE, tmp_path / "out")
     with pytest.raises(ValueError, match=message):
         READERS[file](business)
+
+
+@pytest.mark.parametrize("jobs", [None, [], "supplier_reorders", [1]])
+def test_a_sample_business_names_its_jobs(tmp_path: Path, jobs: object) -> None:
+    root = copy_sample(tmp_path)
+    rewrite(root / SAMPLE / "business.json", {"jobs": jobs})
+    with pytest.raises(ValueError, match="jobs must be a list of job names"):
+        load_sample_business(root, SAMPLE, tmp_path / "out")

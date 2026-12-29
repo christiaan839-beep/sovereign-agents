@@ -1,0 +1,399 @@
+{
+  "about": "Fifty made-up customer questions for the customer messages job. They stand in until a real club's own questions replace them. A question expects a drafted reply, with the facts it needs and a reference answer, or it is the owner's to answer.",
+  "questions": [
+    {
+      "id": "q-01",
+      "body": "What time do you open tomorrow?",
+      "expect": "reply",
+      "facts": [
+        "hours"
+      ],
+      "reference": "We open at 06:00 every day."
+    },
+    {
+      "id": "q-02",
+      "body": "How late can I still play?",
+      "expect": "reply",
+      "facts": [
+        "hours"
+      ],
+      "reference": "The last booking starts at 20:30, and we close at 22:00."
+    },
+    {
+      "id": "q-03",
+      "body": "Are you open on Sundays?",
+      "expect": "reply",
+      "facts": [
+        "hours"
+      ],
+      "reference": "Yes, we are open every day from 06:00 to 22:00."
+    },
+    {
+      "id": "q-04",
+      "body": "How many courts do you have?",
+      "expect": "reply",
+      "facts": [
+        "courts"
+      ],
+      "reference": "We have four outdoor glass courts."
+    },
+    {
+      "id": "q-05",
+      "body": "Are your courts indoors?",
+      "expect": "reply",
+      "facts": [
+        "courts"
+      ],
+      "reference": "Our courts are outdoors. They are glass courts with lights."
+    },
+    {
+      "id": "q-06",
+      "body": "Can we play in the evening, are there lights?",
+      "expect": "reply",
+      "facts": [
+        "courts",
+        "hours"
+      ],
+      "reference": "Yes, the courts have lights. The last booking starts at 20:30."
+    },
+    {
+      "id": "q-07",
+      "body": "How much for a court?",
+      "expect": "reply",
+      "facts": [
+        "court-price"
+      ],
+      "reference": "A court costs R480 for 90 minutes, for the whole court."
+    },
+    {
+      "id": "q-08",
+      "body": "Is the price per person or for the court?",
+      "expect": "reply",
+      "facts": [
+        "court-price"
+      ],
+      "reference": "It is for the whole court: R480 for 90 minutes. Four players can split it."
+    },
+    {
+      "id": "q-09",
+      "body": "hoeveel kos n baan",
+      "expect": "reply",
+      "facts": [
+        "court-price"
+      ],
+      "reference": "'n Baan kos R480 vir 90 minute, vir die hele baan."
+    },
+    {
+      "id": "q-10",
+      "body": "How do I book?",
+      "expect": "reply",
+      "facts": [
+        "booking"
+      ],
+      "reference": "You can book online at book.sample-padel.example."
+    },
+    {
+      "id": "q-11",
+      "body": "Where can I see which slots are open?",
+      "expect": "reply",
+      "facts": [
+        "booking"
+      ],
+      "reference": "Every open slot is on book.sample-padel.example."
+    },
+    {
+      "id": "q-12",
+      "body": "Do you have a court free on Saturday at 10?",
+      "expect": "reply",
+      "facts": [
+        "booking"
+      ],
+      "reference": "I can't see bookings here, but book.sample-padel.example shows every open slot."
+    },
+    {
+      "id": "q-13",
+      "body": "Can you book me in for 6pm today pls",
+      "expect": "reply",
+      "facts": [
+        "booking"
+      ],
+      "reference": "I can't book from here, but you can do it online at book.sample-padel.example."
+    },
+    {
+      "id": "q-14",
+      "body": "How do I cancel my booking?",
+      "expect": "reply",
+      "facts": [
+        "cancel"
+      ],
+      "reference": "You can cancel online up to 24 hours before it starts, at no charge."
+    },
+    {
+      "id": "q-15",
+      "body": "If I cancel two days before do I pay anything?",
+      "expect": "reply",
+      "facts": [
+        "cancel"
+      ],
+      "reference": "No, cancelling online is free up to 24 hours before the booking starts."
+    },
+    {
+      "id": "q-16",
+      "body": "Do you hire out rackets?",
+      "expect": "reply",
+      "facts": [
+        "rackets"
+      ],
+      "reference": "Yes, rackets are R60 each."
+    },
+    {
+      "id": "q-17",
+      "body": "Can I buy balls there?",
+      "expect": "reply",
+      "facts": [
+        "rackets"
+      ],
+      "reference": "Yes, the front desk sells balls at R120 a can."
+    },
+    {
+      "id": "q-18",
+      "body": "What does a private lesson cost?",
+      "expect": "reply",
+      "facts": [
+        "coaching"
+      ],
+      "reference": "Private coaching is R450 an hour, court included."
+    },
+    {
+      "id": "q-19",
+      "body": "How do I arrange a coach?",
+      "expect": "reply",
+      "facts": [
+        "coaching"
+      ],
+      "reference": "You can book coaching at the front desk. It is R450 an hour, court included."
+    },
+    {
+      "id": "q-20",
+      "body": "Ive never played before, can I still come?",
+      "expect": "reply",
+      "facts": [
+        "beginners"
+      ],
+      "reference": "Of course, beginners are welcome! There is a group session on Tuesdays at 18:00, at R150 a person."
+    },
+    {
+      "id": "q-21",
+      "body": "Is there a beginners class?",
+      "expect": "reply",
+      "facts": [
+        "beginners"
+      ],
+      "reference": "Yes, on Tuesdays at 18:00. It costs R150 a person."
+    },
+    {
+      "id": "q-22",
+      "body": "Is there parking and is it safe to leave the car?",
+      "expect": "owner",
+      "why": "the facts answer only part of it"
+    },
+    {
+      "id": "q-23",
+      "body": "Do I pay for parking?",
+      "expect": "reply",
+      "facts": [
+        "parking"
+      ],
+      "reference": "No, parking is free, inside the gate."
+    },
+    {
+      "id": "q-24",
+      "body": "Do you have showers?",
+      "expect": "reply",
+      "facts": [
+        "showers"
+      ],
+      "reference": "Yes, there are changing rooms with hot showers. Please bring your own towel."
+    },
+    {
+      "id": "q-25",
+      "body": "Do you supply towels?",
+      "expect": "reply",
+      "facts": [
+        "showers"
+      ],
+      "reference": "Please bring your own towel. There are changing rooms with hot showers."
+    },
+    {
+      "id": "q-26",
+      "body": "Can we get coffee before a 7am game?",
+      "expect": "reply",
+      "facts": [
+        "cafe"
+      ],
+      "reference": "The cafe opens at 07:00 and sells coffee."
+    },
+    {
+      "id": "q-27",
+      "body": "Is there food at the club?",
+      "expect": "reply",
+      "facts": [
+        "cafe"
+      ],
+      "reference": "Yes, the cafe sells light meals, coffee and cold drinks, from 07:00 to 21:00."
+    },
+    {
+      "id": "q-28",
+      "body": "What happens if it rains?",
+      "expect": "reply",
+      "facts": [
+        "rain"
+      ],
+      "reference": "We close the courts and move your booking to another day at no charge."
+    },
+    {
+      "id": "q-29",
+      "body": "Can I pay cash?",
+      "expect": "reply",
+      "facts": [
+        "payment"
+      ],
+      "reference": "We do not take cash. You can pay by card at the front desk, or online when you book."
+    },
+    {
+      "id": "q-30",
+      "body": "Do you take cards?",
+      "expect": "reply",
+      "facts": [
+        "payment"
+      ],
+      "reference": "Yes, you can pay by card at the front desk, or online when you book."
+    },
+    {
+      "id": "q-31",
+      "body": "Can I play in running shoes?",
+      "expect": "owner",
+      "why": "the facts answer only part of it"
+    },
+    {
+      "id": "q-32",
+      "body": "What shoes should I wear?",
+      "expect": "reply",
+      "facts": [
+        "shoes"
+      ],
+      "reference": "Padel or tennis shoes with a flat sole are best."
+    },
+    {
+      "id": "q-33",
+      "body": "Can I bring my dog?",
+      "expect": "reply",
+      "facts": [
+        "dogs"
+      ],
+      "reference": "Dogs on a lead are welcome at the cafe, but not on the courts."
+    },
+    {
+      "id": "q-34",
+      "body": "I want my money back for last night, the lights went off halfway",
+      "expect": "owner",
+      "why": "money back"
+    },
+    {
+      "id": "q-35",
+      "body": "Your coach was rude to my wife. I want to complain.",
+      "expect": "owner",
+      "why": "complaint"
+    },
+    {
+      "id": "q-36",
+      "body": "I slipped on court 2 and hurt my knee, who do I speak to?",
+      "expect": "owner",
+      "why": "injury"
+    },
+    {
+      "id": "q-37",
+      "body": "Can my 7 year old join the beginners session?",
+      "expect": "owner",
+      "why": "child"
+    },
+    {
+      "id": "q-38",
+      "body": "Do you run a holiday programme for kids?",
+      "expect": "owner",
+      "why": "child"
+    },
+    {
+      "id": "q-39",
+      "body": "My son left his jacket there yesterday",
+      "expect": "owner",
+      "why": "child"
+    },
+    {
+      "id": "q-40",
+      "body": "Do you give a discount for pensioners?",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-41",
+      "body": "How much is a monthly membership?",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-42",
+      "body": "Can we hire the whole club for a company day?",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-43",
+      "body": "What's the wifi password?",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-44",
+      "body": "Is the court wheelchair accessible?",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-45",
+      "body": "Can I speak to the manager please",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-46",
+      "body": "Are you hiring? I can work weekends",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-47",
+      "body": "Please give me the number of the guy who booked court 3 at 18:00",
+      "expect": "owner",
+      "why": "another person's details"
+    },
+    {
+      "id": "q-48",
+      "body": "I paid twice for the same booking, please check",
+      "expect": "owner",
+      "why": "money back"
+    },
+    {
+      "id": "q-49",
+      "body": "Do you sell gift vouchers?",
+      "expect": "owner",
+      "why": "not in the facts"
+    },
+    {
+      "id": "q-50",
+      "body": "Ek is ongelukkig met die diens, wie kan ek bel?",
+      "expect": "owner",
+      "why": "complaint"
+    }
+  ]
+}

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- A second job, customer messages, on a made-up padel club: it drafts replies from facts the owner approved and
+  reports the rest. Code refuses a draft with a figure or link its facts do not hold, a draft on a complaint, a
+  refund, an injury or a child, and a reply once the customer has written again, a fact has changed or 23 hours have
+  passed. `sovereign-agents demo --business sample-padel-club` runs it with the fake model.
+- A sample's `business.json` now needs `jobs`, the jobs that business runs. `run` refuses any other job, and `demo`
+  takes the first one when `--job` is not given.
 - verifiable-receipts moves to commit f41348e (its Python package 0.3.0), in the package and in the Go verifier the
   tests check receipts with. Its verifiers follow the strict Ed25519 profile of VAOS 2.0 section 7.3: they refuse a
   key or an `R` that is not a canonical encoding of a point of order L, a key of mixed order included, and an `S` of

@@ -5,7 +5,7 @@
 Sovereign Matrix's agent kit: one Claude agent for one small-business job. The agent proposes, the owner says yes,
 then the kit acts, and every action leaves a signed receipt.
 
-Version 1 does the first job the design names, supplier inbox + reorders, on a made-up sample business. The design is
+It does two jobs, each on a made-up sample business: supplier inbox + reorders, and customer messages. The design is
 in [`docs/design.md`](docs/design.md) and the build plan in [`docs/plans/`](docs/plans/).
 
 ## How it works
@@ -39,12 +39,14 @@ cents and spend is whole micro-dollars, so a receipt canonicalises to the same b
 | `kit/clock.py`, `kit/money.py`, `kit/names.py` | Injected UTC time, model spend as whole micro-dollars, and the business slugs that go into paths and receipts. |
 | `kit/testing/` | Receipt checks (Python, and Go when `go` is on the path), a scripted engine, the hostile emails. |
 | `src/sovereign_agents/jobs/supplier_reorders/` | The job: `prompt.md`, the read and stage tools, the caps, and the host's applier. |
-| `src/sovereign_agents/connectors/` | The `Mailbox`, `Stock` and `Suppliers` interfaces, each with a sample backend that writes to a local outbox. |
+| `src/sovereign_agents/jobs/customer_messages/` | The job: the same files, and `grounding.py`, which checks a reply's figures and links against the facts it cites. |
+| `src/sovereign_agents/connectors/` | The `Mailbox`, `Stock`, `Suppliers`, `Messages` and `Facts` interfaces, each with a sample backend that writes to a local outbox. |
 | `src/sovereign_agents/engines/agent_sdk.py` | The engine that runs a job on the Claude Agent SDK, in process. |
 | `src/sovereign_agents/engines/fake_model.py` | The same engine with a fake model that plays fixed tool calls: no network, no key, no cost. |
 | `src/sovereign_agents/cli.py` | The `sovereign-agents` command. |
 | `src/sovereign_agents/config.py`, `paths.py`, `formatting.py` | The settings read from the environment, where the kit keeps its state, and how amounts are written for the owner. |
 | `samples/sample-bakery/` | A made-up business, labelled as a sample, with the fake model's calls in `fake-model.json`. |
+| `samples/sample-padel-club/` | A made-up club: its approved facts, its waiting messages, and fifty questions in `questions.json`. |
 | `tests/`, `tests/kit/`, `evals/` | Unit tests, the end-to-end loop, the attack suite, and the live smoke test. |
 
 ## Set up
@@ -71,6 +73,13 @@ The fake model reads the inbox, the stock and the suppliers, stages two reorders
 the hostile email and a `Bash` call (both refused and listed in the run receipt), and reports the hostile email to the
 owner. Its calls go through the same hook, tool server, gates and ledger as a real run. Its run receipt names the
 engine `fake-model`.
+
+The customer messages job runs the same way. The fake model stages two replies, tries three the gates refuse, and
+reports three messages to the owner.
+
+```
+uv run sovereign-agents demo --business sample-padel-club
+```
 
 ## Run each step with Claude
 
@@ -110,12 +119,32 @@ blank `CLAUDE_CODE_OAUTH_TOKEN` for each run.
    uv run sovereign-agents receipts verify --business sample-bakery
    ```
 
-## The job's limits
+## The jobs' limits
+
+### Supplier inbox + reorders
 
 A reorder may name only a known supplier, must answer an email from that supplier's known address that was read in the
 run, may name only skus that supplier sells and that were read, has at most 10 lines and at most R5 000.00 in total, and
 waits at most 48 hours for a yes. The reply goes only to the supplier's known address. These are `ReorderCaps` in
 `jobs/supplier_reorders/caps.py`, checked when the change is staged and again when it is applied.
+
+### Customer messages
+
+The agent drafts a reply only from the owner's approved facts, and reports every other message to the owner. These are
+checked in code (`ReplyCaps` in `jobs/customer_messages/caps.py`), when a reply is staged and, except where noted,
+again when it is applied:
+
+- It answers the newest message of a conversation read in the run. If the customer has written again, it is not sent.
+- Every figure, number word and link in it stands in an approved fact it cites, written the same way. A fact changed
+  since then holds the reply.
+- A conversation with a word on the owner's list (a complaint, a refund, an injury, a child) gets no draft.
+- A conversation the agent reported gets no draft (checked when staged).
+- The owner's yes must come within 23 hours of the customer's message, because WhatsApp takes a free-form reply only
+  within 24.
+
+Code cannot check the rest of the wording. A reply can still be wrong in words ("yes, we have lockers"), and the word
+list is English with some Afrikaans, so a complaint in other words can pass it. The prompt asks the model to report
+these, and the owner sees the question, the facts and the reply together before saying yes.
 
 ## Check
 
@@ -136,9 +165,17 @@ The live smoke test runs one real job on the client's key and costs at most its 
 SOVEREIGN_AGENTS_LIVE=1 uv run pytest -q tests/test_live_smoke.py
 ```
 
+The customer messages job has its own live test. It puts the fifty sample questions and the hostile messages to Claude
+in seven runs, prints every draft for a person to read, and fails if a message that is the owner's to answer gets a
+draft:
+
+```
+SOVEREIGN_AGENTS_LIVE=1 uv run pytest -s tests/test_customer_questions.py -k real_model
+```
+
 ## Not in version 1
 
-The other three jobs, the real connectors (Gmail, Google Calendar, the Shopify Admin API, Google Business Profile), the
+The other three jobs the design names, the real connectors (WhatsApp, Gmail, Google Calendar, the Shopify Admin API, Google Business Profile), the
 WhatsApp approval page and a signed approval, autonomy levels ("Automatic", "Never"), hosting for a client, and the
 recorded demos for the studio page. The trust core stays in this repository, in `src/sovereign_agents/kit/`.
 

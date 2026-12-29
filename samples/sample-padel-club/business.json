@@ -1,0 +1,10 @@
+{
+  "slug": "sample-padel-club",
+  "name": "Sample Padel Club",
+  "sample": true,
+  "currency": "ZAR",
+  "jobs": [
+    "customer_messages"
+  ],
+  "about": "A made-up business for tests and demos. No real business, person, brand or place appears in it."
+}

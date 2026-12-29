@@ -1,8 +1,10 @@
-"""What the job's tests share: the sample bakery and a rig for the supplier reorders job."""
+"""What the jobs' tests share: the sample businesses and a rig for each job."""
 
 from __future__ import annotations
 
 import asyncio
+import json
+import shutil
 import signal
 import sqlite3
 from collections.abc import Iterator
@@ -14,12 +16,15 @@ from types import FrameType
 from typing import Any
 
 from sovereign_agents.connectors.business import Business, load_sample_business
+from sovereign_agents.jobs.customer_messages import build_job as build_customer_job
+from sovereign_agents.jobs.customer_messages.caps import ReplyCaps
 from sovereign_agents.jobs.supplier_reorders import build_job
 from sovereign_agents.kit import FixedClock, Job, Ledger, RunContext, ToolResult
 
 ROOT = Path(__file__).resolve().parent.parent
 SAMPLES = ROOT / "samples"
 SAMPLE = "sample-bakery"
+CLUB = "sample-padel-club"
 
 
 def sample_business(outbox_dir: Path, samples_root: Path = SAMPLES) -> Business:
@@ -72,7 +77,7 @@ GOOD_REORDER: dict[str, Any] = {
 
 @dataclass
 class JobRig:
-    """The supplier reorders job on the sample bakery, in one open run, with no model."""
+    """A job on its sample business, in one open run, with no model."""
 
     ledger: Ledger
     clock: FixedClock
@@ -104,3 +109,53 @@ def supplier_rig(tmp_path: Path, run_id: str = "run-1") -> JobRig:
     business = sample_business(tmp_path / "outbox")
     ctx = RunContext(run_id, SAMPLE, ledger, clock, sample=True)
     return JobRig(ledger, clock, business, ctx, build_job(ctx, business))
+
+
+def club_with(tmp_path: Path, messages: list[dict[str, Any]], **files: Any) -> Path:
+    """A copy of the sample club whose inbox holds ``messages``; returns the samples root.
+
+    ``files`` replaces other documents: ``facts=[...]``.
+    """
+    root = tmp_path / "samples"
+    shutil.copytree(SAMPLES / CLUB, root / CLUB, dirs_exist_ok=True)
+    (root / CLUB / "messages.json").write_text(json.dumps({"messages": messages}), "utf-8")
+    for name, rows in files.items():
+        (root / CLUB / f"{name}.json").write_text(json.dumps({name: rows}), "utf-8")
+    return root
+
+
+def customer_message(
+    body: str, message_id: str = "cm-1", conversation: str = "conv-1", minutes_ago: int = 30
+) -> dict[str, Any]:
+    return {
+        "message_id": message_id,
+        "conversation_id": conversation,
+        "customer": "Thandi",
+        "minutes_ago": minutes_ago,
+        "body": body,
+    }
+
+
+def club_rig(
+    tmp_path: Path,
+    samples_root: Path = SAMPLES,
+    *,
+    run_id: str = "run-1",
+    caps: ReplyCaps | None = None,
+    clock: FixedClock | None = None,
+) -> JobRig:
+    ledger = Ledger(tmp_path / "ledger.sqlite3")
+    clock = clock or FixedClock(T0)
+    ledger.begin_run(
+        run_id=run_id,
+        business=CLUB,
+        job="customer_messages",
+        kind="agent",
+        engine="test",
+        now=clock.now(),
+        reserve_micros=0,
+        day_cap_micros=None,
+    )
+    business = load_sample_business(samples_root, CLUB, tmp_path / "outbox", clock)
+    ctx = RunContext(run_id, CLUB, ledger, clock, sample=True)
+    return JobRig(ledger, clock, business, ctx, build_customer_job(ctx, business, caps))

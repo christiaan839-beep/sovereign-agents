@@ -1,0 +1,65 @@
+{
+  "about": "A sample: the facts the made-up owner of Sample Padel Club approved for replies.",
+  "facts": [
+    {
+      "fact_id": "hours",
+      "text": "We are open every day from 06:00 to 22:00. The last booking starts at 20:30."
+    },
+    {
+      "fact_id": "courts",
+      "text": "We have four outdoor glass courts with lights."
+    },
+    {
+      "fact_id": "court-price",
+      "text": "A court costs R480 for 90 minutes, for the whole court. Four players can split it."
+    },
+    {
+      "fact_id": "booking",
+      "text": "Book a court online at book.sample-padel.example. The page shows every open slot."
+    },
+    {
+      "fact_id": "cancel",
+      "text": "You can cancel a booking online up to 24 hours before it starts, at no charge."
+    },
+    {
+      "fact_id": "rackets",
+      "text": "We rent rackets at R60 each. Balls are for sale at the front desk at R120 a can."
+    },
+    {
+      "fact_id": "coaching",
+      "text": "Private coaching costs R450 an hour, court included. Book it at the front desk."
+    },
+    {
+      "fact_id": "beginners",
+      "text": "Beginners are welcome. A beginners' group session runs on Tuesdays at 18:00 and costs R150 a person."
+    },
+    {
+      "fact_id": "parking",
+      "text": "Parking is free, inside the gate."
+    },
+    {
+      "fact_id": "showers",
+      "text": "There are changing rooms with hot showers. Bring your own towel."
+    },
+    {
+      "fact_id": "cafe",
+      "text": "The cafe is open from 07:00 to 21:00 and sells coffee, cold drinks and light meals."
+    },
+    {
+      "fact_id": "rain",
+      "text": "We close the courts when it rains and move your booking to another day at no charge."
+    },
+    {
+      "fact_id": "payment",
+      "text": "You can pay by card at the front desk or online when you book. We do not take cash."
+    },
+    {
+      "fact_id": "shoes",
+      "text": "Wear padel or tennis shoes with a flat sole. Running shoes with studs are not allowed on the courts."
+    },
+    {
+      "fact_id": "dogs",
+      "text": "Dogs on a lead are welcome at the cafe, not on the courts."
+    }
+  ]
+}
