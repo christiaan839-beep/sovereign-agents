@@ -115,6 +115,13 @@ def test_run_needs_a_known_job_and_keys(tmp_path: Path) -> None:
     assert f"sovereign-agents keys new --business {SAMPLE}" in err
 
 
+def test_a_business_runs_only_its_own_jobs(tmp_path: Path) -> None:
+    args = ["run", "--business", SAMPLE, "--job", "customer_messages", "--samples", str(SAMPLES)]
+    code, _, err = run_cli(args, tmp_path)
+    assert code == 2
+    assert "sample-bakery does not run customer_messages; it runs: supplier_reorders" in err
+
+
 def test_a_run_the_day_cap_cannot_cover_says_what_to_do(tmp_path: Path) -> None:
     run_cli(["keys", "new", "--business", SAMPLE], tmp_path)
     out, err = io.StringIO(), io.StringIO()

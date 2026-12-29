@@ -74,7 +74,9 @@ class CliError(Exception):
 
 def _business(args: argparse.Namespace, ctx: Context) -> Business:
     slug = check_slug(args.business)
-    return load_sample_business(Path(args.samples), slug, ctx.config.home.outbox_dir(slug))
+    return load_sample_business(
+        Path(args.samples), slug, ctx.config.home.outbox_dir(slug), ctx.clock
+    )
 
 
 def _sample_label(business: Business) -> str:
@@ -118,6 +120,10 @@ def _run(args: argparse.Namespace, ctx: Context) -> int:
     if spec is None:
         raise CliError(f"no job {args.job!r}; the jobs are: {', '.join(sorted(JOBS))}")
     business = _business(args, ctx)
+    if spec.name not in business.jobs:
+        raise CliError(
+            f"{business.slug} does not run {spec.name}; it runs: {', '.join(business.jobs)}"
+        )
     signer = _signer(business.slug, ctx)
     if args.engine == FAKE_MODEL:
         # Every business v1 loads is a sample (load_sample_business refuses any other), and
@@ -261,6 +267,7 @@ def _demo(args: argparse.Namespace, ctx: Context) -> int:
     """The whole loop on a sample business with the fake model: keys (made once), a run, the
     owner's yes or no in this terminal, the apply pass, and a check of every receipt."""
     business = check_slug(args.business)
+    job = args.job or _business(args, ctx).jobs[0]
     say = ctx.out.write
     if not _has_keys(business, ctx):
         say("1. Keys\n")
@@ -269,9 +276,7 @@ def _demo(args: argparse.Namespace, ctx: Context) -> int:
         say(f"1. Keys: {business} already has a key pair; using it.\n")
     say("\n2. A run with the fake model (no model is asked, nothing is spent)\n")
     _run(
-        argparse.Namespace(
-            business=business, job=args.job, samples=args.samples, engine=FAKE_MODEL
-        ),
+        argparse.Namespace(business=business, job=job, samples=args.samples, engine=FAKE_MODEL),
         ctx,
     )
     say("\n3. Your yes or no\n")
@@ -318,7 +323,7 @@ def build_parser() -> argparse.ArgumentParser:
         "demo", help="the whole loop on a sample business with the fake model"
     )
     demo.add_argument("--business", default="sample-bakery", help="the sample business slug")
-    demo.add_argument("--job", default="supplier_reorders", help="the job's name")
+    demo.add_argument("--job", default=None, help="the job's name (default: the sample's first)")
     demo.add_argument("--samples", default="samples", help="the folder of sample businesses")
     demo.add_argument("--owner", default="owner", help="who is answering, for the record")
     demo.set_defaults(handler=_demo)
